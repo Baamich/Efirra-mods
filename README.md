@@ -94,6 +94,7 @@ mods/
 ## Галочки в программе
 
 - **Зелёная, «Проверен»**: владелец Efirra просмотрел именно эту версию мода. Отметка привязана к файлу в `verified.json`, менять его может только владелец. Когда мод меняется, отметка пропадает до новой проверки.
+- Отпечатки проверенных и официальных модов владелец подписывает своим ключом модов (`verified-signed.json`). Ключ лежит у владельца, а не на GitHub: программа ставит галочку и отметку **Официальный**, только если подпись сходится. Поэтому даже тот, кто получит доступ к репозиторию, галочку подделать не сможет.
 - **Серая, «Популярный»**: больше 10 000 установок (счётчик скачиваний GitHub). Никто его не проверял.
 
 Перед установкой программа всегда спрашивает, доверяет ли человек разработчику.
@@ -204,6 +205,7 @@ Breaking these gets a mod removed and the login blocked. Mods belong to their au
 ### Checks in the app
 
 - **Green, "Checked"**: the owner of Efirra reviewed exactly this version of the mod. The mark is tied to the file in `verified.json`, which only the owner can change. When the mod changes, the mark goes away until the new version is reviewed.
+- The owner signs the fingerprints of checked and official mods with the mods key (`verified-signed.json`). The key stays with the owner, not on GitHub: the app shows the check and the **Official** mark only when the signature matches. So even someone who gets access to the repository cannot fake the check.
 - **Grey, "Popular"**: more than 10,000 installs (GitHub download count). Nobody reviewed it.
 
 Before installing, the app always asks whether the person trusts the developer.
