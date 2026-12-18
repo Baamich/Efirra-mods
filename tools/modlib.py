@@ -243,12 +243,9 @@ def check_main_file(path, kind, code, errors, shown, luac):
         except ValueError:
             errors.append(f"{shown}: not valid JSON")
             return
-        if not isinstance(value, dict) or set(value) != set(THEME_COLORS) | {"radius"}:
-            errors.append(f"{shown}: needs exactly {', '.join(THEME_COLORS)} and radius")
-        elif not all(isinstance(value[k], str) and HEX_COLOR.match(value[k]) for k in THEME_COLORS):
-            errors.append(f"{shown}: colors look like #1a2b3c")
-        elif not isinstance(value["radius"], (int, float)) or not 0 <= value["radius"] <= 24:
-            errors.append(f"{shown}: radius is a number from 0 to 24")
+        problem = theme_problem(value)
+        if problem:
+            errors.append(f"{shown}: {problem}")
         return
     if kind == "script":
         if data[:1] == b"\x1b":
@@ -269,6 +266,55 @@ def check_main_file(path, kind, code, errors, shown, luac):
             errors.append(f"{shown}: must be an object of text values")
         elif f"language.{code}" not in value:
             errors.append(f"{shown}: needs language.{code} with the name of the language")
+
+
+# Since Efirra 0.11 a theme may also set the parts below. Older apps skip what they do not know.
+# The lists repeat Theme::checked in the app: a value the app refuses must not get in here.
+THEME_PARTS = ("button", "main", "field", "line", "edge", "select", "title", "head", "bar", "label", "meter", "air")
+THEME_NUMBERS = {"radius": (0, 24), "key_radius": (0, 16), "gap": (0, 8), "border": (0, 3), "text_size": (12, 15), "head_size": (12, 20)}
+THEME_WORDS = {
+    "density": ("compact", "normal", "roomy"),
+    "edges": ("none", "frame", "top"),
+    "buttons": ("raised", "flat", "outline", "bevel"),
+    "header": ("plain", "line", "bar"),
+    "meters": ("segments", "solid"),
+    "faders": ("key", "round"),
+    "mark": ("lamp", "dot", "fill"),
+    "pattern": ("none", "dots", "grid", "lines", "wood"),
+}
+THEME_FONTS = ("font", "head_font")
+
+
+def theme_problem(value):
+    """Six colors and the radius are required, the rest is optional. null means "let the app choose"."""
+    if not isinstance(value, dict):
+        return "must be an object"
+    missing = [k for k in (*THEME_COLORS, "radius") if value.get(k) is None]
+    if missing:
+        return f"needs {', '.join(missing)}"
+    for key, v in value.items():
+        if v is None:
+            continue
+        if key in THEME_COLORS or key in THEME_PARTS:
+            if not isinstance(v, str) or not HEX_COLOR.match(v):
+                return f"{key}: colors look like #1a2b3c"
+        elif key in THEME_NUMBERS:
+            least, most = THEME_NUMBERS[key]
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not least <= v <= most:
+                return f"{key} is a number from {least} to {most}"
+        elif key in THEME_WORDS:
+            if v not in THEME_WORDS[key]:
+                return f"{key} is one of {', '.join(THEME_WORDS[key])}"
+        elif key in THEME_FONTS:
+            good = isinstance(v, str) and v.strip() and len(v) <= 64 and all(c.isalnum() or c in " -_.&+" for c in v)
+            if not good:
+                return f"{key} is the name of a font"
+        elif key == "head_bold":
+            if not isinstance(v, bool):
+                return "head_bold is true or false"
+        else:
+            return f"unknown field {key}"
+    return None
 
 
 def image_kind(data):

@@ -224,6 +224,29 @@ class Kinds(Case):
                                          "panels": "#121d19", "background": "#0a1210", "text": "#e8f3ed", "radius": 12})
         self.assert_problem("colors look like")
 
+    FULL = {"accent": "#4fd08a", "controls": "#ffffff", "warm": "#f2b872", "panels": "#121d19", "background": "#0a1210",
+            "text": "#e8f3ed", "radius": 2, "button": "#203028", "main": None, "air": "#d93a34", "key_radius": 3, "gap": 2,
+            "border": 1, "density": "compact", "edges": "frame", "buttons": "bevel", "header": "bar", "meters": "segments",
+            "faders": "round", "mark": "lamp", "pattern": "wood", "font": "Segoe UI", "head_font": None, "text_size": 13,
+            "head_size": 14, "head_bold": True}
+
+    def test_a_full_style_passes(self):
+        self.add("theme", "theme.json", self.FULL)
+        self.assertEqual(self.errors(), [])
+
+    def test_a_style_takes_only_known_values(self):
+        for key, bad, words in [
+            ("button", "url(https://x)", "colors look like"),
+            ("buttons", "glow", "buttons is one of"),
+            ("gap", 40, "gap is a number"),
+            ("font", 'x"; } body { display: none', "font is the name"),
+            ("head_bold", "yes", "head_bold is true"),
+            ("css", "body {}", "unknown field css"),
+            ("accent", None, "needs accent"),
+        ]:
+            with self.subTest(key):
+                self.assertIn(words, modlib.theme_problem({**self.FULL, key: bad}))
+
     def test_a_good_panel_passes(self):
         self.add("panel", "panel.html", "<!doctype html><html><body>hi</body></html>")
         self.assertEqual(self.errors(), [])

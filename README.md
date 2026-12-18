@@ -69,11 +69,29 @@ mods/
 
 `kind` — `script`, `language`, `theme`, `alert`, `panel` или `reward`. У языка ещё `"code": "de"`. При каждом изменении главного файла поднимайте `version`.
 
-Тема — шесть цветов и скругление:
+Тема — полный стиль программы. Обязательны шесть цветов и скругление, остальное можно не указывать: программа подберёт сама.
 
 ```json
-{ "accent": "#ff9f5a", "controls": "#dfe6ff", "warm": "#ffd27a", "panels": "#141a33", "background": "#0a0e1f", "text": "#e6ebff", "radius": 12 }
+{
+  "accent": "#ff9f5a", "controls": "#dfe6ff", "warm": "#ffd27a", "panels": "#141a33", "background": "#0a0e1f", "text": "#e6ebff", "radius": 12,
+  "main": "#ff9f5a", "button": "#222a4a", "air": "#e0402c", "edges": "frame", "buttons": "flat", "gap": 4, "head_font": "Segoe UI"
+}
 ```
+
+| Поле | Что можно написать |
+|---|---|
+| `button`, `main`, `field`, `select`, `line`, `edge`, `title`, `head`, `bar`, `label`, `meter`, `air` | цвет `#rrggbb`: кнопки, главная кнопка, поля, выбранное, линии, края панелей, заголовки, шапки панелей, верхняя полоса, бирки микшера, громкость, эфир |
+| `key_radius`, `gap`, `border` | скругление кнопок 0–16, зазор между панелями 0–8, толщина края 0–3 |
+| `density` | `compact`, `normal`, `roomy` |
+| `edges` | `frame`, `top`, `none` |
+| `buttons` | `raised`, `flat`, `outline`, `bevel` |
+| `header` | `line`, `plain`, `bar` |
+| `meters`, `faders`, `mark` | `segments` или `solid`; `key` или `round`; `lamp`, `dot` или `fill` |
+| `pattern` | `none`, `dots`, `grid`, `lines`, `wood` |
+| `font`, `head_font` | имя шрифта Windows |
+| `text_size`, `head_size`, `head_bold` | 12–15, 12–20, `true` или `false` |
+
+Проще всего собрать стиль в программе: **Настройки → Стиль приложения**, а опубликовать через **Моды → Мои моды**. Поля, кроме обязательных, понимает Efirra 0.11 и новее, прежние версии возьмут только цвета и скругление.
 
 Алерт делается в программе: конструктор алертов → **Сохранить файлом**. Внутри только картинки, ролики и звуки, до 20 МБ. Панель — одна HTML-страница до 1 МБ: в интернет она ходить может, как обычная страница, а до программы не дотянется.
 
@@ -180,11 +198,29 @@ Folder names: lowercase `a-z`, `0-9` and `-`, starting with a letter. `your-name
 
 `kind` is `script`, `language`, `theme`, `alert`, `panel` or `reward`. A language also has `"code": "de"`. Raise `version` whenever the main file changes.
 
-A theme is six colors and a corner radius:
+A theme is a full style of the app. Six colors and the corner radius are required, the rest is optional: the app picks what is missing.
 
 ```json
-{ "accent": "#ff9f5a", "controls": "#dfe6ff", "warm": "#ffd27a", "panels": "#141a33", "background": "#0a0e1f", "text": "#e6ebff", "radius": 12 }
+{
+  "accent": "#ff9f5a", "controls": "#dfe6ff", "warm": "#ffd27a", "panels": "#141a33", "background": "#0a0e1f", "text": "#e6ebff", "radius": 12,
+  "main": "#ff9f5a", "button": "#222a4a", "air": "#e0402c", "edges": "frame", "buttons": "flat", "gap": 4, "head_font": "Segoe UI"
+}
 ```
+
+| Field | What it takes |
+|---|---|
+| `button`, `main`, `field`, `select`, `line`, `edge`, `title`, `head`, `bar`, `label`, `meter`, `air` | a `#rrggbb` color: buttons, the main button, fields, the selected row, lines, panel edges, titles, panel headers, the top bar, mixer labels, the volume meter, on air |
+| `key_radius`, `gap`, `border` | button corners 0–16, gap between panels 0–8, edge width 0–3 |
+| `density` | `compact`, `normal`, `roomy` |
+| `edges` | `frame`, `top`, `none` |
+| `buttons` | `raised`, `flat`, `outline`, `bevel` |
+| `header` | `line`, `plain`, `bar` |
+| `meters`, `faders`, `mark` | `segments` or `solid`; `key` or `round`; `lamp`, `dot` or `fill` |
+| `pattern` | `none`, `dots`, `grid`, `lines`, `wood` |
+| `font`, `head_font` | the name of a Windows font |
+| `text_size`, `head_size`, `head_bold` | 12–15, 12–20, `true` or `false` |
+
+The easiest way is to build the style in the app, **Settings → App style**, and publish it from **Mods → My mods**. Efirra 0.11 and newer understand the optional fields, older versions take only the colors and the radius.
 
 An alert is made in the app: alert builder → **Save as a file**. Only pictures, clips and sounds go inside, up to 20 MB. A panel is one HTML page up to 1 MB; it may use the network like any web page, but it cannot reach the app.
 
