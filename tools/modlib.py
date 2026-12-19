@@ -279,6 +279,7 @@ THEME_WORDS = {
     "header": ("plain", "line", "bar"),
     "meters": ("segments", "solid"),
     "faders": ("key", "round"),
+    "track": ("thin", "thick", "plain"),
     "mark": ("lamp", "dot", "fill"),
     "pattern": ("none", "dots", "grid", "lines", "wood"),
 }

@@ -87,6 +87,7 @@ mods/
 | `buttons` | `raised`, `flat`, `outline`, `bevel` |
 | `header` | `line`, `plain`, `bar` |
 | `meters`, `faders`, `mark` | `segments` или `solid`; `key` или `round`; `lamp`, `dot` или `fill` |
+| `track` | Линия ползунка: `thin`, `thick` или `plain` без следа. Efirra 0.11.2 и новее |
 | `pattern` | `none`, `dots`, `grid`, `lines`, `wood` |
 | `font`, `head_font` | имя шрифта Windows |
 | `text_size`, `head_size`, `head_bold` | 12–15, 12–20, `true` или `false` |
@@ -216,6 +217,7 @@ A theme is a full style of the app. Six colors and the corner radius are require
 | `buttons` | `raised`, `flat`, `outline`, `bevel` |
 | `header` | `line`, `plain`, `bar` |
 | `meters`, `faders`, `mark` | `segments` or `solid`; `key` or `round`; `lamp`, `dot` or `fill` |
+| `track` | Slider line: `thin`, `thick` or `plain` with no fill. Efirra 0.11.2 and later |
 | `pattern` | `none`, `dots`, `grid`, `lines`, `wood` |
 | `font`, `head_font` | the name of a Windows font |
 | `text_size`, `head_size`, `head_bold` | 12–15, 12–20, `true` or `false` |
