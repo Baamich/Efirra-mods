@@ -1,0 +1,10 @@
+{
+  "kind": "theme",
+  "name": "Pick Me",
+  "version": "1.0",
+  "license": "MIT",
+  "description": {
+    "en": "A cute pink look: round corners, polka dots and handwritten titles.",
+    "ru": "Милый розовый стиль: круглые углы, горошек и рукописные заголовки."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "accent": "#d81b72", "controls": "#e8388a", "warm": "#9a4a00", "panels": "#fff1f7", "background": "#ffb3d2", "text": "#571334", "radius": 22,
+  "main": "#d81b72", "button": "#ffd6e7", "field": "#ffffff", "line": "#ffb8d5", "edge": "#ff8dbd", "select": "#ffc6de", "title": "#a80f55", "head": "#ffdcea", "bar": "#ff9ac5", "label": "#ffd6e7", "meter": "#ff5aa5", "air": "#a3000f",
+  "key_radius": 16, "gap": 8, "border": 2, "edges": "frame", "buttons": "flat", "header": "bar", "meters": "solid", "faders": "round", "track": "thick", "mark": "dot", "pattern": "dots",
+  "head_font": "Segoe Print", "head_size": 15, "head_bold": true
+}
