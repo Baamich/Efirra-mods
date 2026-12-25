@@ -31,6 +31,33 @@
      "size": 13858
     }
    ]
+  },
+  {
+   "id": "official-pick-me",
+   "kind": "theme",
+   "name": "Pick Me",
+   "author": "official",
+   "github": "Baamich",
+   "version": "1.0",
+   "license": "MIT",
+   "description": {
+    "en": "A cute pink look: round corners, polka dots and handwritten titles.",
+    "ru": "Милый розовый стиль: круглые углы, горошек и рукописные заголовки."
+   },
+   "url": "https://github.com/Baamich/Efirra-mods/releases/download/mod-official-pick-me/official-pick-me-1.0-4e50360b2693.json",
+   "sha256": "4e50360b2693a257b99310680a4544a7dde17adbdd17c928d2de9bb1f7d0b7ad",
+   "size": 636,
+   "homepage": "https://github.com/Baamich/Efirra-mods/tree/main/mods/official/pick-me",
+   "installs": 0,
+   "verified": true,
+   "official": true,
+   "screenshots": [
+    {
+     "url": "https://github.com/Baamich/Efirra-mods/releases/download/mod-official-pick-me/shot-official-pick-me-1-9355d612884e.png",
+     "sha256": "9355d612884e887b0936c78fb48701773c1a6d984e2c335447fbe8e40782325b",
+     "size": 187846
+    }
+   ]
   }
  ],
  "revoked": []
